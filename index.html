@@ -1,208 +1,115 @@
+
+    
+    
+
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مفید آن لائن کیلکولیٹرز - اردو ٹولز</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      background-color: #f0f4f8;
-      color: #222;
-      margin: 0;
-      padding: 0;
-      line-height: 1.6;
-    }
-    header {
-      background-color: #0d6efd;
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 24px;
-    }
-    header p {
-      margin: 8px 0 0;
-      font-size: 14px;
-      opacity: 0.9;
-    }
-    .container {
-      max-width: 600px;
-      margin: 20px auto;
-      padding: 0 15px;
-    }
-    .card {
-      background: white;
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    }
-    .card h2 {
-      margin-top: 0;
-      color: #0d6efd;
-      font-size: 20px;
-      border-bottom: 2px solid #f0f4f8;
-      padding-bottom: 8px;
-    }
-    label {
-      display: block;
-      margin: 12px 0 5px;
-      font-weight: bold;
-      font-size: 14px;
-    }
-    input {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 16px;
-      box-sizing: border-box;
-    }
-    button {
-      width: 100%;
-      background-color: #198754;
-      color: white;
-      border: none;
-      padding: 12px;
-      font-size: 16px;
-      font-weight: bold;
-      border-radius: 8px;
-      margin-top: 15px;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #157347;
-    }
-    .result {
-      margin-top: 15px;
-      padding: 12px;
-      background-color: #e9f7ef;
-      border-right: 4px solid #198754;
-      border-radius: 6px;
-      font-weight: bold;
-      display: none;
-    }
-    .info-section {
-      background: #fff;
-      padding: 18px;
-      border-radius: 12px;
-      font-size: 14px;
-      color: #555;
-      margin-bottom: 20px;
-    }
-    footer {
-      text-align: center;
-      padding: 15px;
-      background: #222;
-      color: #ddd;
-      font-size: 13px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اردو آن لائن کیلکولیٹرز اور رہنمائی</title>
+    <style>
+        body { font-family: Tahoma, Arial, sans-serif; background: #f4f7f6; color: #222; line-height: 1.8; margin: 0; padding: 15px; }
+        .container { max-width: 800px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        h1, h2, h3 { color: #0b5345; }
+        .box { background: #eafaf1; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-right: 4px solid #1abc9c; }
+        input, button { padding: 10px; margin: 5px 0; font-size: 16px; border-radius: 5px; border: 1px solid #ccc; width: 100%; box-sizing: border-box; }
+        button { background: #16a085; color: #fff; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background: #117a65; }
+        .result { font-weight: bold; color: #0e6251; margin-top: 10px; }
+        .article { background: #fafafa; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #eee; }
+        footer { text-align: center; margin-top: 30px; font-size: 14px; color: #555; border-top: 1px solid #ddd; padding-top: 15px; }
+    </style>
 </head>
 <body>
-
-<header>
-  <h1>مفید اردو آن لائن کیلکولیٹرز</h1>
-  <p>عمر، زکوٰۃ اور فیصد معلوم کرنے کے آسان اور مفت ٹولز</p>
-</header>
-
 <div class="container">
+    <h1>مفید اردو آن لائن کیلکولیٹرز</h1>
+    <p>روزمرہ زندگی کے ضروری حساب کتاب کے لیے آسان اور مفت ٹولز اور معلوماتی مضامین۔</p>
 
-  <div class="card">
-    <h2>1. عمر کا کیلکولیٹر (Age Calculator)</h2>
-    <label for="dob">اپنی تاریخِ پیدائش منتخب کریں:</label>
-    <input type="date" id="dob">
-    <button onclick="calculateAge()">عمر معلوم کریں</button>
-    <div id="ageResult" class="result"></div>
-  </div>
+    <div class="box">
+        <h2>1. عمر معلوم کرنے کا کیلکولیٹر</h2>
+        <label>اپنی تاریخِ پیدائش منتخب کریں:</label>
+        <input type="date" id="dob">
+        <button onclick="calcAge()">عمر معلوم کریں</button>
+        <div class="result" id="ageRes"></div>
+    </div>
 
-  <div class="card">
-    <h2>2. زکوٰۃ کیلکولیٹر (Zakat Calculator)</h2>
-    <label for="wealth">کل مالیت درج کریں (نقد رقم، سونا، چاندی یا کاروباری مال):</label>
-    <input type="number" id="wealth" placeholder="مثلاً: 500000">
-    <button onclick="calculateZakat()">زکوٰۃ کا حساب لگائیں</button>
-    <div id="zakatResult" class="result"></div>
-  </div>
+    <div class="box">
+        <h2>2. زکوٰۃ کیلکولیٹر</h2>
+        <label>کل قابلِ زکوٰۃ مالیت درج کریں (نقد رقم، سونا، چاندی یا مالِ تجارت):</label>
+        <input type="number" id="wealth" placeholder="مثلاً 500000">
+        <button onclick="calcZakat()">زکوٰۃ کا حساب لگائیں</button>
+        <div class="result" id="zakatRes"></div>
+    </div>
 
-  <div class="card">
-    <h2>3. نمبروں کا فیصد کیلکولیٹر (Percentage)</h2>
-    <label for="obtained">حاصل کردہ نمبر:</label>
-    <input type="number" id="obtained" placeholder="مثلاً: 850">
-    <label for="total">کل نمبر:</label>
-    <input type="number" id="total" placeholder="مثلاً: 1100">
-    <button onclick="calculatePercentage()">فیصد معلوم کریں</button>
-    <div id="percResult" class="result"></div>
-  </div>
+    <div class="box">
+        <h2>3. نمبروں کا فیصد (Percentage) کیلکولیٹر</h2>
+        <input type="number" id="obt" placeholder="حاصل کردہ نمبر">
+        <input type="number" id="tot" placeholder="کل نمبر">
+        <button onclick="calcPerc()">فیصد معلوم کریں</button>
+        <div class="result" id="percRes"></div>
+    </div>
 
-  <div class="info-section">
-    <h3>ہمارے بارے میں (About Us)</h3>
-    <p>یہ ویب سائٹ روزمرہ زندگی کے ضروری حساب کتاب کو آسان بنانے کے لیے تیار کی گئی ہے تاکہ ہر صارف مفت اور درست نتائج حاصل کر سکے۔</p>
-    <h3>پرائیویسی پالیسی (Privacy Policy)</h3>
-    <p>ہم اپنے صارفین کی ذاتی معلومات محفوظ رکھتے ہیں۔ اس کیلکولیٹر میں درج کیا گیا کوئی بھی ڈیٹا ہمارے سرور پر محفوظ نہیں ہوتا۔</p>
-  </div>
+    <h2>مفید معلوماتی مضامین</h2>
 
+    <div class="article">
+        <h3>زکوٰۃ نکالنے کا شرعی طریقہ اور نصاب کیا ہے؟</h3>
+        <p>زکوٰۃ اسلام کے بنیادی ارکان میں سے ایک اہم رکن ہے۔ جب کسی صاحبِ نصاب مسلمان کے پاس ساڑھے سات تولہ سونا، یا ساڑھے باون تولہ چاندی، یا ان کی مالیت کے برابر نقد رقم یا تجارتی سامان ایک سال تک محفوظ رہے، تو اس پر زکوٰۃ فرض ہو جاتی ہے۔ زکوٰۃ کی شرح کل مالیت کا ڈھائی فیصد (2.5%) ہے، جسے آسان الفاظ میں کل رقم کو 40 پر تقسیم کر کے معلوم کیا جا سکتا ہے۔ ہمارا اوپر دیا گیا کیلکولیٹر آپ کو سیکنڈوں میں درست رقم بتا دیتا ہے۔</p>
+    </div>
+
+    <div class="article">
+        <h3>صحیح عمر کا حساب کیوں ضروری ہے؟</h3>
+        <p>سرکاری ملازمتوں کے فارم پُر کرنے، تعلیمی اداروں میں داخلے، پاسپورٹ یا شناختی کارڈ بنوانے کے لیے اکثر بالکل درست عمر (سال، مہینے اور دن) لکھنی پڑتی ہے۔ دستی طور پر دنوں اور لیپ سال (Leap Year) کا حساب لگانا مشکل ہوتا ہے، اس لیے آن لائن عمر کیلکولیٹر غلطی کے بغیر فوری نتیجہ فراہم کرتا ہے۔</p>
+    </div>
+
+    <div class="article">
+        <h3>امتحانی نمبروں کا فیصد کیسے نکالا جاتا ہے؟</h3>
+        <p>طلبہ اور والدین کے لیے رزلٹ کارڈ کے نمبروں کا فیصد معلوم کرنا بہت اہم ہوتا ہے۔ اس کا سادہ کلیہ یہ ہے کہ حاصل کردہ نمبروں کو کل نمبروں پر تقسیم کریں اور پھر 100 سے ضرب دے دیں۔ اس طریقے سے آپ کسی بھی کلاس یا مضمون کی کارکردگی کا آسانی سے اندازہ لگا سکتے ہیں۔</p>
+    </div>
+
+    <div class="article">
+        <h3>ہمارے بارے میں (About Us)</h3>
+        <p>یہ ویب سائٹ اردو صارفین کی سہولت کے لیے بنائی گئی ہے تاکہ وہ روزمرہ کے حساب کتاب اور تعلیمی معلومات بالکل مفت اور آسان اردو زبان میں حاصل کر سکیں۔</p>
+
+        <h3>رابطہ کریں (Contact Us)</h3>
+        <p>کسی بھی مشورے یا سوال کے لیے آپ ہمیں ای میل پر رابطہ کر سکتے ہیں: <strong>contact.urdutools@gmail.com</strong></p>
+zahra.rai09@gmail.com
+        <h3>پرائیویسی پالیسی (Privacy Policy)</h3>
+        <p>ہم صارفین کی رازداری کا مکمل احترام کرتے ہیں۔ ان کیلکولیٹرز میں درج کیا گیا کوئی بھی ذاتی ڈیٹا ہمارے سرور پر محفوظ نہیں کیا جاتا اور نہ ہی کسی تیسرے فریق کے ساتھ شیئر کیا جاتا ہے۔</p>
+    </div>
+
+    <footer>
+        © 2026 تمام حقوق محفوظ ہیں | اردو آن لائن کیلکولیٹرز
+    </footer>
 </div>
 
-<footer>
-  &copy; 2026 تمام حقوق محفوظ ہیں | اردو آن لائن ٹولز
-</footer>
-
 <script>
-  function calculateAge() {
-    const dobInput = document.getElementById('dob').value;
-    const resultDiv = document.getElementById('ageResult');
-    if (!dobInput) {
-      alert("براہ کرم پہلے تاریخِ پیدائش منتخب کریں۔");
-      return;
-    }
-    const dob = new Date(dobInput);
-    const today = new Date();
-    let years = today.getFullYear() - dob.getFullYear();
-    let months = today.getMonth() - dob.getMonth();
-    let days = today.getDate() - dob.getDate();
-
-    if (days < 0) {
-      months--;
-      days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
-    }
-    if (months < 0) {
-      years--;
-      months += 12;
-    }
-    resultDiv.style.display = "block";
-    resultDiv.innerText = `آپ کی موجودہ عمر: ${years} سال، ${months} مہینے، اور ${days} دن ہے۔`;
-  }
-
-  function calculateZakat() {
-    const wealth = parseFloat(document.getElementById('wealth').value);
-    const resultDiv = document.getElementById('zakatResult');
-    if (isNaN(wealth) || wealth <= 0) {
-      alert("براہ کرم درست رقم درج کریں۔");
-      return;
-    }
-    const zakat = (wealth * 0.025).toFixed(2);
-    resultDiv.style.display = "block";
-    resultDiv.innerText = `آپ پر واجب الادا زکوٰۃ (2.5% کے حساب سے): ${zakat} روپے`;
-  }
-
-  function calculatePercentage() {
-    const obtained = parseFloat(document.getElementById('obtained').value);
-    const total = parseFloat(document.getElementById('total').value);
-    const resultDiv = document.getElementById('percResult');
-    if (isNaN(obtained) || isNaN(total) || total <= 0) {
-      alert("براہ کرم درست نمبر درج کریں۔");
-      return;
-    }
-    const percentage = ((obtained / total) * 100).toFixed(2);
-    resultDiv.style.display = "block";
-    resultDiv.innerText = `آپ کا نتیجہ: ${percentage}% فیصد`;
-  } 
+function calcAge() {
+    let dob = document.getElementById('dob').value;
+    if (!dob) return;
+    let birth = new Date(dob);
+    let today = new Date();
+    let years = today.getFullYear() - birth.getFullYear();
+    let months = today.getMonth() - birth.getMonth();
+    let days = today.getDate() - birth.getDate();
+    if (days < 0) { months--; days += 30; }
+    if (months < 0) { years--; months += 12; }
+    document.getElementById('ageRes').innerText = "آپ کی عمر: " + years + " سال، " + months + " مہینے، اور " + days + " دن ہے";
+}
+function calcZakat() {
+    let w = parseFloat(document.getElementById('wealth').value);
+    if (isNaN(w) || w <= 0) return;
+    let z = (w * 2.5) / 100;
+    document.getElementById('zakatRes').innerText = "واجب الادا زکوٰۃ (2.5%): " + z.toLocaleString() + " روپے";
+}
+function calcPerc() {
+    let o = parseFloat(document.getElementById('obt').value);
+    let t = parseFloat(document.getElementById('tot').value);
+    if (isNaN(o) || isNaN(t) || t <= 0) return;
+    let p = ((o / t) * 100).toFixed(2);
+    document.getElementById('percRes').innerText = "آپ کا فیصد: " + p + "%";
+}
 </script>
-
 </body>
 </html>
-
 
